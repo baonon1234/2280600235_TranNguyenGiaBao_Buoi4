@@ -1,0 +1,74 @@
+@baseUrl = http://localhost:3000
+
+### ===== ROLES =====
+
+### Get all roles
+GET {{baseUrl}}/roles
+
+### Get role by id
+GET {{baseUrl}}/roles/r1
+
+### Create role
+POST {{baseUrl}}/roles
+Content-Type: application/json
+
+{
+  "name": "Tester",
+  "description": "Role dùng để test"
+}
+
+### Update role
+PUT {{baseUrl}}/roles/r2
+Content-Type: application/json
+
+{
+  "description": "Cập nhật mô tả role r2"
+}
+
+### Delete role
+DELETE {{baseUrl}}/roles/r3
+
+### Get all users in a role
+GET {{baseUrl}}/roles/r2/users
+
+
+### ===== USERS =====
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Get user by username
+GET {{baseUrl}}/users/nguyenvana
+
+### Create user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "newuser1",
+  "password": "123456",
+  "email": "newuser1@gmail.com",
+  "fullName": "New User 1",
+  "avatarUrl": "https://i.sstatic.net/l60Hf.png",
+  "status": true,
+  "loginCount": 0,
+  "role": {
+    "id": "r1",
+    "name": "Quản trị viên",
+    "description": "Toàn quyền quản lý hệ thống"
+  }
+}
+
+### Update user
+PUT {{baseUrl}}/users/newuser1
+Content-Type: application/json
+
+{
+  "loginCount": 1,
+  "status": false
+}
+
+### Delete user
+DELETE {{baseUrl}}/users/newuser1
+
+
